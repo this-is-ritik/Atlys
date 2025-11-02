@@ -21,11 +21,6 @@ struct LoginView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16, content: {
             VStack(spacing: 16) {
-                viewModel.getHeader().map {
-                    Text($0)
-                        .padding(.horizontal, 16)
-                }
-                
                 NewCarousalView(data: viewModel.getImages(), height: height) { url in
                     WebImage(url: url)
                         .resizable()
@@ -52,6 +47,7 @@ struct LoginView: View {
         .ignoresSafeArea(.all)
         .padding(.top, self.safeAreaInsets.top)
         .padding(.bottom, self.safeAreaInsets.bottom)
+        .navigationTitle(viewModel.getHeader())
     }
 }
 

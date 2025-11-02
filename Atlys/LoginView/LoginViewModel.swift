@@ -21,7 +21,7 @@ final class LoginViewModel: ObservableObject {
         return model?.persuasion?.imgUrls?.compactMap({ URL(string: $0)}) ?? []
     }
     
-    func getHeader() -> String? {
+    func getHeader() -> String {
         return model?.header ?? "Atlys"
     }
     
